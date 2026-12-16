@@ -33,5 +33,22 @@ add_executable(xq-referee src/tools/referee_main.cpp)
 target_link_libraries(xq-referee PRIVATE xqcore)
 target_compile_options(xq-referee PRIVATE -Wall -Wextra -Wpedantic)
 
+add_library(xquci STATIC src/uci/uci_engine.cpp)
+target_link_libraries(xquci PUBLIC xqcore)
+target_include_directories(xquci PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_compile_options(xquci PRIVATE -Wall -Wextra -Wpedantic)
+
+add_library(xqgame STATIC src/game/pgn.cpp)
+target_link_libraries(xqgame PUBLIC xqcore)
+target_include_directories(xqgame PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_compile_options(xqgame PRIVATE -Wall -Wextra -Wpedantic)
+
+add_executable(xq-arena
+  src/arena/arena.cpp
+  src/arena/arena_main.cpp
+)
+target_link_libraries(xq-arena PRIVATE xquci xqgame xqcore)
+target_compile_options(xq-arena PRIVATE -Wall -Wextra -Wpedantic)
+
 enable_testing()
 add_subdirectory(tests)
